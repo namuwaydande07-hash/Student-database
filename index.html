@@ -1,0 +1,59 @@
+<html>
+<head>
+<titl>Firebase Demo</title>
+<style>
+body{
+font-family:Arial;
+background:#f4f4f4;
+}
+
+.container{
+width:350px;
+margin:50px auto;
+background:#fff;
+padding:20px;
+border-radius:10px;
+box-shadow:0 0 10px gray;
+}
+
+input{
+width:95%;
+padding:10px;
+margin:8px 0;
+}
+
+button{
+padding:10px 20px;
+margin:5px;
+cursor:pointer;
+}
+
+#output{
+margin-top:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+<h2>Firebase Student Database </h2>
+
+<input id="name" placeholder="Enter Name">
+<input id="age" placeholder="Enter Age">
+<input id="email id" placeholder="Enter Email Id">
+<input id="mob No." placeholder="Enter Mobile No.">
+<input id="city" placeholder="Enter City">
+
+<button onclick="saveData()">Save</button>
+<button onclick="localData()">Show Data</button>
+
+<div id="output"></div>
+</div>
+
+<script type="module" src="script.js"></script>
+
+</body>
+</html>
