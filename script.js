@@ -1,3 +1,4 @@
+// Import Firebase SDK
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
 import {
@@ -15,32 +16,39 @@ const firebaseConfig = {
     projectId: "scholarship-management-web",
     storageBucket: "scholarship-management-web.firebasestorage.app",
     messagingSenderId: "161728013187",
-    appId: "1:161728013187:web:b9d3ab05607e9a4de20cb6",
+    appId: "1:161728013187:web:b9d3ab05607e9a4de20cb6"
 };
 
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
 const db = getDatabase(app);
 
+// ==========================
 // Save Data
-window.saveData = async function() {
+// ==========================
+window.saveData = async function () {
 
-    let name = document.getElementById("name").value;
-    let age = document.getElementById("age").value;
-    let email = document.getElementById("email").value;
-    let mobNo = document.getElementById("mobNo").value;
-    let city = document.getElementById("city").value;
+    const name = document.getElementById("name").value.trim();
+    const age = document.getElementById("age").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const mobNo = document.getElementById("mobNo").value.trim();
+    const city = document.getElementById("city").value.trim();
+
+    if (!name || !age || !email || !mobNo || !city) {
+        alert("Please fill all fields.");
+        return;
+    }
 
     try {
 
         const studentRef = ref(db, "Students");
 
         await push(studentRef, {
-            name: name,
-            age: age,
-            email: email,
-            mobNo: mobNo,
-            city: city
+            name,
+            age,
+            email,
+            mobNo,
+            city
         });
 
         alert("Data Saved Successfully");
@@ -57,8 +65,10 @@ window.saveData = async function() {
     }
 };
 
+// ==========================
 // Load Data
-window.loadData = function() {
+// ==========================
+window.loadData = function () {
 
     const studentRef = ref(db, "Students");
 
@@ -66,22 +76,35 @@ window.loadData = function() {
 
         let output = "";
 
-        snapshot.forEach((child) => {
+        if (!snapshot.exists()) {
+            output = "<h3>No Data Found</h3>";
+        } else {
 
-            let data = child.val();
+            snapshot.forEach((childSnapshot) => {
 
-            output += `
-        <p>
-          <b>Name:</b> ${data.name}<br>
-          <b>Age:</b> ${data.age}<br>
-          <b>Email:</b> ${data.email}<br>
-          <b>Mobile No.:</b> ${data.mobNo}<br>
-          <b>City:</b> ${data.city}<br>
-        </p>
-        <hr>
-      `;
-        });
+                const data = childSnapshot.val();
+
+                output += `
+                    <div style="border:1px solid #ccc;padding:10px;margin:10px;border-radius:8px;">
+                        <p><strong>Name:</strong> ${data.name}</p>
+                        <p><strong>Age:</strong> ${data.age}</p>
+                        <p><strong>Email:</strong> ${data.email}</p>
+                        <p><strong>Mobile No:</strong> ${data.mobNo}</p>
+                        <p><strong>City:</strong> ${data.city}</p>
+                    </div>
+                `;
+            });
+        }
 
         document.getElementById("output").innerHTML = output;
+
+    }, (error) => {
+        console.error(error);
+        alert(error.message);
     });
+};
+
+// Automatically load data when page opens
+window.onload = function () {
+    loadData();
 };
